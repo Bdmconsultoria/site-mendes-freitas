@@ -203,3 +203,4 @@ nav{display:none;position:absolute;left:-22px;right:-22px;top:100%;background:#0
 .arthead .cover{width:auto;max-width:100%;height:260px;margin:30px auto 0;display:block;object-fit:contain;max-height:none}
 @media(max-width:900px){.h-c{margin-bottom:26px}.h-c .cta{margin:22px 0 18px}.h-b{margin:0 4px 6px}.pframe{aspect-ratio:16/9}.chips{display:none}.arthead .cover{height:170px}}
 .arthead .cover{border-radius:16px 16px 0 0}
+.more-about{margin:0 0 1em}.more-about summary{cursor:pointer;font-weight:700;color:var(--g);padding:6px 0}.motto{font:700 1.05rem/1.45 Poppins,Arial,sans-serif;border-left:4px solid var(--gold);padding-left:14px}
