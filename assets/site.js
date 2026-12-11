@@ -28,7 +28,7 @@ if(RF&&SV){
  var SUB={2026:0,2027:0,2028:0,2029:10,2030:20,2031:30,2032:40,2033:100}; /* % de IBS no lugar de ICMS/ISS */
  var T={
  2026:{n:'Ano de teste',c:'CBS de 0,9% e IBS de 0,1% destacados na nota, com dispensa de recolhimento nas condições da lei. PIS, Cofins, ICMS e ISS seguem como hoje.',s:'As alíquotas de teste não se aplicam ao Simples Nacional. Você segue recolhendo como hoje.'},
- 2027:{n:'CBS entra, PIS e Cofins saem',c:'A CBS substitui PIS e Cofins, com crédito sobre as compras. O IBS segue em teste (0,1%). ICMS e ISS continuam em 100%.',s:'No Simples, a parte de PIS e Cofins da guia passa a ser CBS. A empresa poderá avaliar a opção pelo regime regular de CBS e IBS, que gera crédito integral para clientes empresas.'},
+ 2027:{n:'CBS e Imposto Seletivo entram',c:'A CBS substitui PIS e Cofins, com crédito sobre as compras, e começa a cobrança do Imposto Seletivo. O IBS segue em teste (0,1%). ICMS e ISS continuam em 100%.',s:'No Simples, a parte de PIS e Cofins da guia passa a ser CBS. A empresa poderá avaliar a opção pelo regime regular de CBS e IBS, que gera crédito integral para clientes empresas.'},
  2028:{n:'CBS plena, IBS ainda em teste',c:'CBS plena, no lugar de PIS e Cofins. IBS em teste (0,1%). ICMS e ISS continuam em 100%.',s:'Mesma situação de 2027. É um bom momento para comparar, com o contador, ficar no Simples ou optar pelo regime regular.'},
  2029:{n:'Começa a troca de ICMS e ISS pelo IBS',c:'ICMS e ISS caem para 90% e o IBS passa a valer em 10%.',s:'A parte de ICMS e ISS da guia do Simples vai sendo trocada pelo IBS, no mesmo ritmo.'},
  2030:{n:'Troca em 20%',c:'ICMS e ISS em 80%; IBS em 20%.',s:'A parte de ICMS e ISS da guia continua sendo trocada pelo IBS.'},

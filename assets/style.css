@@ -204,3 +204,15 @@ nav{display:none;position:absolute;left:-22px;right:-22px;top:100%;background:#0
 @media(max-width:900px){.h-c{margin-bottom:26px}.h-c .cta{margin:22px 0 18px}.h-b{margin:0 4px 6px}.pframe{aspect-ratio:16/9}.chips{display:none}.arthead .cover{height:170px}}
 .arthead .cover{border-radius:16px 16px 0 0}
 .more-about{margin:0 0 1em}.more-about summary{cursor:pointer;font-weight:700;color:var(--g);padding:6px 0}.motto{font:700 1.05rem/1.45 Poppins,Arial,sans-serif;border-left:4px solid var(--gold);padding-left:14px}
+
+/* conteúdo do cliente (11/12) */
+.hero h1{font-size:clamp(2rem,3.7vw,3.05rem)}
+.sub{font-size:1.4rem;margin:44px 0 14px}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.edu details,.edu details:first-child{margin:0}
+.edu .in{padding:0 22px 18px}.edu .in p{padding:0;margin:0 0 .8em}
+.trib{margin:0}.trib div{display:grid;grid-template-columns:52px 1fr;gap:12px;margin:0 0 12px}.trib dt{font:800 .95rem Poppins,Arial,sans-serif;background:var(--g);color:#fff;border-radius:10px;display:grid;place-items:center;height:36px}.trib dd{margin:0;color:var(--muted)}
+.crono{list-style:none;margin:0 0 12px;padding:0}.crono li{border-left:3px solid var(--gold);padding:0 0 12px 14px;color:var(--muted)}.crono b{display:block;color:var(--gd)}
+.tri{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tri li{background:var(--mist2);border:1px solid var(--line);border-radius:16px;padding:22px}.tri span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-weight:800}.tri h4{margin:14px 0 6px;font:800 1.05rem Poppins,Arial,sans-serif}.tri p{margin:0;color:var(--muted)}
+.unica{display:flex;gap:28px;align-items:center;justify-content:space-between;background:linear-gradient(150deg,#0F4C45,#0b2f2b);color:#CFE3DF;border-radius:20px;padding:28px 32px;margin:24px 0}.unica h3{color:#fff;margin-bottom:.4em}.unica p{margin:0;max-width:70ch}.unica .btn{flex:none}
+.fc3 b{font-size:.92rem}
+@media(max-width:900px){.hero h1{font-size:clamp(1.65rem,7vw,2.1rem)}.edu,.tri{grid-template-columns:1fr}.unica{flex-direction:column;align-items:stretch;padding:22px}.sub{font-size:1.2rem}}
