@@ -1,5 +1,0 @@
-VARIANTE V2 (14/12/2026) - só para comparação, noindex. A versão atual (raiz) não foi alterada.
-Gerada por _build/build_v2.py (usa _build/logo_v2.py e _build/style_v2_extra.css). Não editar à mão.
-Logo: redesenho PROVISÓRIO do logo do cliente (barras verdes + nome, letra Michroma, SIL OFL). Trocar quando o cliente mandar o original.
-Foto no topo: ponha o arquivo em v2/assets/ e, em hero_visual() do build_v2.py, acrescente dentro do <figure class="pframe hv"> um
-<img class="slot-photo" src="assets/foto-topo.webp" alt="..." width="..." height="...">. A classe .slot-photo já cobre o desenho.
