@@ -216,3 +216,11 @@ nav{display:none;position:absolute;left:-22px;right:-22px;top:100%;background:#0
 .unica{display:flex;gap:28px;align-items:center;justify-content:space-between;background:linear-gradient(150deg,#0F4C45,#0b2f2b);color:#CFE3DF;border-radius:20px;padding:28px 32px;margin:24px 0}.unica h3{color:#fff;margin-bottom:.4em}.unica p{margin:0;max-width:70ch}.unica .btn{flex:none}
 .fc3 b{font-size:.92rem}
 @media(max-width:900px){.hero h1{font-size:clamp(1.65rem,7vw,2.1rem)}.edu,.tri{grid-template-columns:1fr}.unica{flex-direction:column;align-items:stretch;padding:22px}.sub{font-size:1.2rem}}
+
+/* dicas: imagens com proporção própria, sem corte */
+.acard picture{display:block;flex:none;background:#0d3a35}
+.acard .cover{aspect-ratio:auto;width:100%;height:auto;object-fit:contain}
+.acard.f picture{width:100%}.acard.f .cover{aspect-ratio:896/598}
+.acard.s picture{width:44%;align-self:center}.acard.s .cover{width:100%;height:auto;aspect-ratio:auto}
+@media(max-width:900px){.acard.s picture{width:40%}.acard.f .cover{aspect-ratio:896/598}}
+.acard.s picture{align-self:stretch;display:flex;align-items:center;background:#0b3b35}
