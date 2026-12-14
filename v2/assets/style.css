@@ -230,7 +230,7 @@ nav{display:none;position:absolute;left:-22px;right:-22px;top:100%;background:#1
 body{color:var(--gd)}
 :focus-visible{outline-color:var(--gold)}
 /* marca */
-.brand{padding:6px 0}.brand .logo{display:block;height:50px;width:auto}
+.brand{padding:6px 0}.brand .logo{display:block;height:46px;width:auto}
 .foot .brand .logo{height:56px}
 .top{background:rgba(18,22,26,.94)}
 /* topo */
@@ -268,6 +268,6 @@ body{color:var(--gd)}
 .motto{border-left-color:var(--gold)}
 /* gráfico da reforma: CBS e IBS continuam distintos */
 .c-ibs,.o4,.k4{background:#1F5F2B;fill:#1F5F2B}
-@media(max-width:900px){.brand .logo{height:42px}.foot .brand .logo{height:48px}.pframe.hv{aspect-ratio:1/1}}
+@media(max-width:900px){.brand .logo{height:44px}.foot .brand .logo{height:48px}.pframe.hv{aspect-ratio:1/1}}
 @media(prefers-reduced-motion:reduce){.hv .hv-bars rect,.hv .hv-axis{animation:none!important;transform:none!important;opacity:1!important}}
 @media(max-width:900px){.h-b{margin-top:34px}.h-b .fc1{top:-26px;left:auto;right:-4px}.h-b .fc2{top:auto;bottom:9%;right:auto;left:-4px}}
