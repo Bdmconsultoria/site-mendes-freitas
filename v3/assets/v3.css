@@ -205,3 +205,4 @@ html.nav-lock,html.nav-lock body{overflow:hidden}
 @media(min-width:901px){.scrim{display:none!important}}
 @media(prefers-reduced-motion:reduce){nav,nav.open{transition:none}}
 @media(max-width:900px){.nav-close{display:block}}
+.wrap.narrow{max-width:800px}
