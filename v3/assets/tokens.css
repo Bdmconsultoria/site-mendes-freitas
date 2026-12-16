@@ -1,0 +1,25 @@
+/* ===== v3 · tokens (16/12/2026). Tudo que é cor, tipo, espaço, raio, sombra e movimento fica aqui. ===== */
+@font-face{font-family:Manrope;font-weight:200 800;font-style:normal;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2")}
+:root{
+  /* cor */
+  --ink:#12161A; --graphite:#1B2026; --graphite-2:#242B32;
+  --green-700:#175221; --green-600:#1F6A2A; --green-500:#2F8A3F; --green-400:#5CC043; --green-300:#8BE070;
+  --surface-1:#E4F0DE; --surface-2:#D7E8D0; --surface-3:#EDF5E9; --card:#FFFFFF;
+  --text:#12161A; --muted:#44524A; --line:#BBD0B2; --line-dark:rgba(255,255,255,.14);
+  --on-dark:#E7ECE8; --on-dark-muted:#B4BFB8;
+  /* tipografia */
+  --font-head:Manrope,"Segoe UI",system-ui,sans-serif; --font-body:Inter,"Segoe UI",system-ui,sans-serif;
+  --fs-xs:.875rem; --fs-sm:1rem; --fs-md:1.125rem; --fs-lg:1.375rem; --fs-xl:1.75rem; --fs-2xl:clamp(1.75rem,3.2vw,2.5rem); --fs-3xl:clamp(2.1rem,4.6vw,3.5rem);
+  /* espaço (passos de 4px) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px; --s9:112px; --gutter:24px; --container:1280px;
+  /* raio */
+  --r-sm:6px; --r-md:10px; --r-pill:999px;
+  /* sombra */
+  --sh-1:0 1px 0 rgba(18,22,26,.04); --sh-2:0 12px 32px rgba(18,22,26,.18);
+  /* movimento */
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:160ms; --t-base:320ms;
+  /* nomes antigos usados pelo CSS herdado, apontando para os tokens */
+  --g:var(--green-600); --g2:var(--green-500); --gd:var(--ink); --ink0:var(--ink);
+  --gold:var(--green-400); --gold-t:var(--green-600);
+  --mist:var(--surface-2); --mist2:var(--surface-3); --mist3:var(--surface-1);
+}
