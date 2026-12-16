@@ -206,3 +206,13 @@ html.nav-lock,html.nav-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){nav,nav.open{transition:none}}
 @media(max-width:900px){.nav-close{display:block}}
 .wrap.narrow{max-width:800px}
+
+/* bento: card escuro grande preenchido com o texto existente */
+.b1{padding:var(--s8,48px)}
+.b1 h3{font-size:clamp(1.75rem,2.6vw,2.5rem);line-height:1.15;margin:0 0 var(--s4)}
+.b1 p{font-size:clamp(1.0625rem,1.35vw,1.25rem);line-height:1.6;max-width:34ch;margin:0}
+.b1 .incl{flex-direction:column;gap:0;margin-top:auto!important;padding:var(--s6) 0 0;list-style:none}
+.b1 .incl li{background:none;border-radius:0;color:#fff;font-size:var(--fs-md,1.0625rem);font-weight:600;padding:var(--s4) 0;border-top:1px solid rgba(255,255,255,.22);display:flex;align-items:center;gap:var(--s3)}
+.b1 .incl li:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.b1 .incl li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--green-400);flex:none}
+@media(max-width:900px){.b1{padding:var(--s6)}.b1 h3{font-size:1.75rem}.b1 p{max-width:none}.b1 .incl{margin-top:var(--s6)!important}}
