@@ -29,8 +29,9 @@ a{color:var(--green-600)}a:hover{color:var(--green-700)}
 
 /* ---- cabeçalho ---- */
 .top{background:var(--ink);backdrop-filter:none;border-bottom:1px solid var(--line-dark)}
-.bar{min-height:96px}
-.brand{padding:8px 0}.brand .logo{height:84px;width:auto}
+.bar{min-height:88px;transition:min-height var(--t-fast)}
+.brand{padding:6px 0}.brand .logo{height:74px;width:auto;transition:height var(--t-fast)}
+.top.compact .bar{min-height:64px}.top.compact .brand .logo{height:54px}
 nav{gap:var(--s5)}
 nav a:not(.btn){color:var(--on-dark);font-size:var(--fs-sm);border-bottom:2px solid transparent;transition:border-color var(--t-fast),color var(--t-fast)}
 nav a:not(.btn):hover{border-color:var(--green-400);color:#fff}
@@ -165,7 +166,13 @@ nav a:not(.btn):active{color:var(--green-300)}
   :root{--gutter:16px}
   html{scroll-padding-top:84px}
   .bar{min-height:76px}.brand .logo{height:62px}
-  nav{background:var(--ink);border-bottom:1px solid var(--line-dark);gap:var(--s2)}nav a:not(.btn){padding:12px 0;width:100%}
+  .top.compact .bar{min-height:60px}.top.compact .brand .logo{height:48px}
+  nav{display:flex;position:fixed;top:0;right:0;bottom:0;left:auto;width:min(86vw,340px);z-index:60;background:var(--ink);border-left:1px solid var(--line-dark);border-bottom:0;flex-direction:column;align-items:stretch;gap:var(--s2);padding:var(--s8) var(--s5) var(--s5);overflow-y:auto;visibility:hidden;transform:translateX(100%);transition:transform var(--t-base) var(--ease),visibility 0s linear var(--t-base)}
+  nav.open{visibility:visible;transform:none;transition:transform var(--t-base) var(--ease),visibility 0s}
+  nav a:not(.btn){padding:14px 0;width:100%;border-bottom:1px solid var(--line-dark);font-size:var(--fs-md)}
+  nav .btn{margin-top:var(--s4)}
+  .nav-close{display:block}
+  .scrim{position:fixed;inset:0;z-index:55;background:rgba(18,22,26,.6)}
   .sx.sec,.steps-sec{padding:var(--s8) 0}
   .band .grid2{padding-top:var(--s8);padding-bottom:var(--s8)}
   .hero{padding:var(--s6) 0 var(--s7)}
@@ -191,3 +198,10 @@ nav a:not(.btn):active{color:var(--green-300)}
 .b1{justify-content:flex-start}.b1 .incl{margin-top:auto!important;padding-top:var(--s5)}
 #diag-out:focus{outline:none}
 .wcard .eyebrow.gold,.card .eyebrow.gold{color:var(--green-700)}
+
+.nav-close{display:none;position:absolute;top:var(--s3);right:var(--s3);width:44px;height:44px;border:1px solid rgba(255,255,255,.4);border-radius:var(--r-sm);background:transparent;color:#fff;font-size:1.75rem;line-height:1;cursor:pointer}
+.nav-close:hover{background:rgba(255,255,255,.12)}
+html.nav-lock,html.nav-lock body{overflow:hidden}
+@media(min-width:901px){.scrim{display:none!important}}
+@media(prefers-reduced-motion:reduce){nav,nav.open{transition:none}}
+@media(max-width:900px){.nav-close{display:block}}
