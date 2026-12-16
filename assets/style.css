@@ -271,3 +271,9 @@ body{color:var(--gd)}
 @media(max-width:900px){.brand .logo{height:44px}.foot .brand .logo{height:48px}.pframe.hv{aspect-ratio:1/1}}
 @media(prefers-reduced-motion:reduce){.hv .hv-bars rect,.hv .hv-axis{animation:none!important;transform:none!important;opacity:1!important}}
 @media(max-width:900px){.h-b{margin-top:34px}.h-b .fc1{top:-26px;left:auto;right:-4px}.h-b .fc2{top:auto;bottom:9%;right:auto;left:-4px}}
+/* ===== ajuste do cliente (16/12/2026): fundo em verde suave e logo maior no topo ===== */
+body{background:linear-gradient(180deg,#E3EFDE 0,#EAF3E6 40%,#E1EEDB 100%) fixed}
+.sec:nth-of-type(even){position:relative}
+.brand .logo{height:66px}
+.brand{padding:8px 0}
+@media(max-width:900px){.brand .logo{height:54px}}
