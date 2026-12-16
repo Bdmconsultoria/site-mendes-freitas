@@ -190,3 +190,4 @@ nav a:not(.btn):active{color:var(--green-300)}
 .bx .icbox{background:var(--green-600)}.bx.b1 .icbox{background:var(--green-400)}.bx.b6 .icbox{background:rgba(255,255,255,.16)}
 .b1{justify-content:flex-start}.b1 .incl{margin-top:auto!important;padding-top:var(--s5)}
 #diag-out:focus{outline:none}
+.wcard .eyebrow.gold,.card .eyebrow.gold{color:var(--green-700)}
