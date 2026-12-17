@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mendesfreitas.com.br/sitemap.xml

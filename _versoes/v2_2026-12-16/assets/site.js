@@ -4,37 +4,9 @@ var SHOT=/[?&]shot/.test(location.search);
 var RM=SHOT||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 if(SHOT){var sx=document.createElement('style');var only=(location.search.match(/shot=([\w-]+)/)||[])[1];sx.textContent=(only?'main>*:not(#'+only+'){display:none!important}':'')+'*,*:before,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1!important;transform:none!important}.hb rect,#rfc .sb{transform:none!important}.hl{stroke-dashoffset:0!important}';document.head.appendChild(sx)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var b=document.querySelector('.menu'),n=document.getElementById('nav'),top=document.querySelector('.top');
-if(b&&n){
- var mq=window.matchMedia('(max-width:900px)'),scrim=document.createElement('div'),cl=document.createElement('button'),isOpen=false;
- scrim.className='scrim';scrim.hidden=true;document.body.appendChild(scrim);
- cl.type='button';cl.className='nav-close';cl.setAttribute('aria-label','Fechar menu');cl.innerHTML='&times;';n.insertBefore(cl,n.firstChild);
- var outside=function(){return [].slice.call(document.querySelectorAll('main,footer,.wa,.rev,.top .brand,.skip'))};
- function setOpen(o,back){
-  if(o===isOpen)return;isOpen=o;n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);scrim.hidden=!o;
-  document.documentElement.classList.toggle('nav-lock',o);
-  outside().forEach(function(x){if(o)x.setAttribute('inert','');else x.removeAttribute('inert')});
-  if(o){cl.focus()}else if(back!==false){b.focus()}}
- b.setAttribute('aria-expanded','false');
- b.addEventListener('click',function(){setOpen(!isOpen)});
- cl.addEventListener('click',function(){setOpen(false)});
- scrim.addEventListener('click',function(){setOpen(false)});
- n.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false,false)});
- document.addEventListener('click',function(e){if(isOpen&&!n.contains(e.target)&&e.target!==b&&!b.contains(e.target))setOpen(false)});
- document.addEventListener('keydown',function(e){
-  if(!isOpen)return;
-  if(e.key==='Escape'){e.preventDefault();setOpen(false);return}
-  if(e.key==='Tab'){var f=[].slice.call(n.querySelectorAll('a[href],button')).filter(function(x){return x.offsetParent!==null});
-   if(!f.length)return;var a=f[0],z=f[f.length-1];
-   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
-   else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
-   else if(f.indexOf(document.activeElement)<0){e.preventDefault();a.focus()}}});
- var chg=function(){if(!mq.matches&&isOpen)setOpen(false,false)};
- if(mq.addEventListener)mq.addEventListener('change',chg);else mq.addListener(chg);
-}
-if(top){var ticking=false,comp=false;function onS(){ticking=false;var y=window.pageYOffset;
-  if(!comp&&y>80){comp=true;top.classList.add('compact')}else if(comp&&y<10){comp=false;top.classList.remove('compact')}}
- window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onS)}},{passive:true});onS()}
+var b=document.querySelector('.menu'),n=document.getElementById('nav');
+if(b){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+ n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded',false)}})}
 
 /* ---- aparecer ao rolar + contadores ---- */
 function count(el){var to=+el.dataset.count,plain=el.dataset.plain,t0=null,from=plain?to-60:0;
@@ -140,12 +112,11 @@ var Q=[
  {k:'cli',q:'Quem compra mais de você?',o:[['emp','Outras empresas'],['pf','Consumidor final'],['mix','Os dois']]}];
 var FD=document.getElementById('diag');
 if(FD){
- var sg=document.querySelectorAll('#d-segs li');function seg(n){sg.forEach(function(x,k){x.className=k<n?'done':k===n?'cur':''})}var ans={},i=0,box=document.getElementById('d-q'),stp=document.getElementById('d-step'),prev=document.getElementById('d-prev'),out=document.getElementById('diag-out'),bar=document.getElementById('d-bar');
- function show(){var q=Q[i];stp.textContent='Pergunta '+(i+1)+' de '+Q.length;prev.hidden=i===0;seg(i);
+ var ans={},i=0,box=document.getElementById('d-q'),stp=document.getElementById('d-step'),prev=document.getElementById('d-prev'),out=document.getElementById('diag-out'),bar=document.getElementById('d-bar');
+ function show(){var q=Q[i];stp.textContent='Pergunta '+(i+1)+' de '+Q.length;prev.hidden=i===0;bar.style.width=(i/Q.length*100)+'%';
   box.style.animation='none';box.offsetWidth;box.style.animation='';
-  box.innerHTML='<h3>'+esc(q.q)+'</h3>'+q.o.map(function(o){return '<button type="button" class="opt" data-v="'+o[0]+'">'+esc(o[1])+'</button>'}).join('');if(i>0||ans._f){var f0=box.querySelector('.opt');f0&&f0.focus({preventScroll:true})}}
- box.addEventListener('keydown',function(e){var k=e.key,d=(k==='ArrowDown'||k==='ArrowRight')?1:(k==='ArrowUp'||k==='ArrowLeft')?-1:0;if(!d)return;var o=[].slice.call(box.querySelectorAll('.opt')),c=o.indexOf(document.activeElement);if(c<0)c=d>0?-1:0;e.preventDefault();o[(c+d+o.length)%o.length].focus()});
- box.addEventListener('click',function(e){var o=e.target.closest('.opt');if(!o)return;ans._f=1;ans[Q[i].k]=o.dataset.v;i++;if(i<Q.length)show();else result()});
+  box.innerHTML='<h3>'+esc(q.q)+'</h3>'+q.o.map(function(o){return '<button type="button" class="opt" data-v="'+o[0]+'">'+esc(o[1])+'</button>'}).join('');}
+ box.addEventListener('click',function(e){var o=e.target.closest('.opt');if(!o)return;ans[Q[i].k]=o.dataset.v;i++;if(i<Q.length)show();else result()});
  prev.addEventListener('click',function(){if(i>0){i--;show()}});
  function result(){
   var p=[],sc=0;
@@ -163,18 +134,15 @@ if(FD){
   var ang=-90+Math.min(sc,90)/90*180;
   var L={novo:'revisado neste ano',velho:'revisado há mais de um ano',nunca:'nunca revisado'},F={ate81:'até R$ 81 mil',ate360:'R$ 81 mil a R$ 360 mil',ate48:'R$ 360 mil a R$ 4,8 milhões',acima:'acima de R$ 4,8 milhões'},FU={sim:'tem funcionários',nao:'sem funcionários'},C={emp:'vende para empresas',pf:'vende para consumidor final',mix:'vende para empresas e consumidor final'};
   var msg='Olá! Fiz o diagnóstico no site da Mendes Freitas. Regime '+L[ans.rev]+'; faturamento '+F[ans.fat]+'; '+FU[ans.func]+'; '+C[ans.cli]+'. Resultado: '+lvl[0].toLowerCase()+'. Quero conversar.';
-  seg(Q.length);FD.hidden=true;out.hidden=false;
-  var rows=[['Regime',L[ans.rev]],['Faturamento',F[ans.fat]],['Funcionários',FU[ans.func]],['Clientes',C[ans.cli]]];
-  out.innerHTML='<p class="step">Resultado</p><h3 class="lv" style="color:'+lvl[1]+'">'+lvl[0]+'</h3><p class="small">Indicação geral a partir das suas 4 respostas. Não é um diagnóstico contábil.</p>'+
-   '<h4>O que suas respostas indicam</h4><ul><li>'+p.map(esc).join('</li><li>')+'</li></ul>'+
-   '<h4>Suas respostas</h4><dl class="ans">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')+'</dl>'+
-   '<p class="small"><b>Resultado estimado.</b> Não substitui a análise de um contador.</p><p><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Enviar resultado no WhatsApp</a> <button type="button" class="btn ghost sm" id="d-again">Refazer</button></p>';
-  out.setAttribute('tabindex','-1');out.focus({preventScroll:true});
+  bar.style.width='100%';FD.hidden=true;out.hidden=false;
+  out.innerHTML='<svg class="gauge" viewBox="0 0 220 125" aria-hidden="true"><path d="M20 110A90 90 0 0 1 200 110" fill="none" stroke="#E3E8E4" stroke-width="16" stroke-linecap="round"/><path d="M20 110A90 90 0 0 1 80 26" fill="none" stroke="#2C8A3A" stroke-width="16" stroke-linecap="round"/><path d="M80 26A90 90 0 0 1 140 26" fill="none" stroke="#C9A227" stroke-width="16"/><path d="M140 26A90 90 0 0 1 200 110" fill="none" stroke="#B7791F" stroke-width="16" stroke-linecap="round"/><g class="need" id="needle"><path d="M110 110L110 36" stroke="#1B2026" stroke-width="4" stroke-linecap="round"/></g><circle cx="110" cy="110" r="9" fill="#1B2026"/></svg>'+
+   '<div class="gl"><b style="color:'+lvl[1]+'">'+lvl[0]+'</b><span>indicação geral, não é um diagnóstico contábil</span></div>'+
+   '<h3>Pontos de atenção</h3><ul><li>'+p.map(esc).join('</li><li>')+'</li></ul><p class="small"><b>Resultado estimado.</b> Não substitui a análise de um contador.</p><p><a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'">Enviar resultado no WhatsApp</a> <button type="button" class="btn ghost sm" id="d-again">Refazer</button></p>';
+  var nd=document.getElementById('needle');requestAnimationFrame(function(){requestAnimationFrame(function(){nd.style.transform='rotate('+ang+'deg)'})});
   document.getElementById('d-again').addEventListener('click',function(){ans={};i=0;out.hidden=true;FD.hidden=false;show()});
  }
  show();
 }
-[].forEach.call(document.querySelectorAll('.seg,.years'),function(g){g.addEventListener('keydown',function(e){var k=e.key;if(k!=='ArrowRight'&&k!=='ArrowLeft'&&k!=='Home'&&k!=='End')return;var b=[].slice.call(g.querySelectorAll('button')),c=b.indexOf(document.activeElement);if(c<0)return;e.preventDefault();var n=k==='Home'?0:k==='End'?b.length-1:(c+(k==='ArrowRight'?1:-1)+b.length)%b.length;b[n].focus();b[n].click()})});
 var mb=document.getElementById('mapbtn'),mc=document.getElementById('mapcard');
 if(mb&&mc){mb.addEventListener('click',function(){var f=document.createElement('iframe');f.src=mc.dataset.src;f.title='Mapa do escritório, Google Maps';f.loading='lazy';f.referrerPolicy='no-referrer-when-downgrade';f.setAttribute('allowfullscreen','');mc.innerHTML='';mc.appendChild(f)})}
 })();
